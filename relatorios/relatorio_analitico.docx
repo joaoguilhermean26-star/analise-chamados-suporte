@@ -1,0 +1,121 @@
+# Relatório Analítico – Sistema de Chamados de Suporte
+
+## 1. Introdução
+
+Este relatório apresenta uma análise dos registros de chamados de suporte de uma empresa de tecnologia, utilizando técnicas de Ciência de Dados e Estatística Descritiva.
+
+O objetivo é identificar quais características dos chamados estão relacionadas ao aumento do tempo de atendimento e à redução da satisfação dos usuários.
+
+## 2. Metodologia
+
+Foram analisados 15 registros de chamados, contendo oito variáveis relacionadas à categoria, prioridade, canal, interações, reaberturas, tempo de atendimento, satisfação e identificação do chamado.
+
+Para o processamento dos dados, foi utilizada a linguagem Python, com as bibliotecas Pandas, NumPy e Matplotlib, no ambiente VS Code.
+
+## 3. Distribuição dos chamados
+
+| Categoria | Quantidade | Proporção |
+|---|---:|---:|
+| Login | 4 | 26,67% |
+| Sistema | 4 | 26,67% |
+| Pagamento | 4 | 26,67% |
+| Relatório | 3 | 20,00% |
+
+Em relação à prioridade, 40% dos chamados foram classificados como alta prioridade, 33,33% como média e 26,67% como baixa.
+
+## 4. Estatística descritiva
+
+| Medida | Resultado |
+|---|---:|
+| Média | 125,67 min |
+| Mediana | 110 min |
+| Mínimo | 25 min |
+| Máximo | 280 min |
+| Amplitude | 255 min |
+| Variância amostral | 7.292,38 min² |
+| Desvio-padrão amostral | 85,40 min |
+
+Os resultados demonstram uma considerável variação nos tempos de atendimento. A média superior à mediana sugere uma distribuição assimétrica à direita.
+
+## 5. Análise gráfica
+
+O histograma demonstra que oito dos 15 chamados possuem tempo de atendimento inferior a 120 minutos.
+
+Os boxplots demonstram que os chamados de alta prioridade apresentam maiores tempos de atendimento, com mediana de 215 minutos, enquanto os chamados de média e baixa prioridade apresentam medianas de 90 e 32,5 minutos, respectivamente.
+
+Os gráficos de dispersão indicam uma associação positiva entre o número de interações e o tempo de atendimento, além de uma associação negativa entre o número de reaberturas e a satisfação dos usuários.
+
+Não foi possível realizar a análise da evolução temporal dos chamados devido à ausência das datas de abertura na base disponibilizada.
+
+## 6. Análise de correlação
+
+| Variáveis analisadas | Correlação de Pearson |
+|---|---:|
+| Interações e tempo | 0,981 |
+| Interações e reaberturas | 0,963 |
+| Interações e satisfação | -0,979 |
+| Reaberturas e tempo | 0,973 |
+| Reaberturas e satisfação | -0,961 |
+| Tempo e satisfação | -0,982 |
+
+Os resultados indicam que chamados com mais interações e reaberturas tendem a apresentar maiores tempos de atendimento e menores níveis de satisfação.
+
+Essas correlações representam associações estatísticas, não sendo suficientes para estabelecer relações de causa e efeito.
+
+## 7. Indicadores identificados
+
+| Indicador | Proporção |
+|---|---:|
+| Chamados de alta prioridade | 40% |
+| Chamados reabertos | 60% |
+| Chamados acima de 120 minutos | 46,67% |
+
+O limite de 120 minutos foi adotado como referência para a análise, não representando um SLA oficial da empresa.
+
+## 8. Amostragem
+
+Foi utilizada a técnica de amostragem estratificada por prioridade, selecionando nove dos 15 registros disponibilizados.
+
+A amostra corresponde a 60% da população analisada e mantém proporções próximas às da base original em relação aos níveis de prioridade. Entretanto, a quantidade reduzida de registros limita sua representatividade em relação às demais características.
+
+## 9. Identificação de valores atípicos
+
+Foi utilizado o método do intervalo interquartil para identificar possíveis valores atípicos no tempo de atendimento.
+
+Nenhum registro ultrapassou os limites calculados. Dessa forma, todos os chamados foram mantidos na análise.
+
+## 10. Conclusão
+
+A análise permitiu identificar que os chamados de alta prioridade apresentam maiores tempos de atendimento. Além disso, maiores quantidades de interações e reaberturas estão associadas a atendimentos mais demorados e menores níveis de satisfação.
+
+Os resultados indicam a necessidade de acompanhar os chamados críticos e investigar as ocorrências de reabertura, buscando melhorar a eficiência do suporte e a satisfação dos usuários.
+
+As conclusões estão limitadas aos 15 registros disponibilizados e à ausência de informações temporais na base analisada.
+
+## 11. Propostas de melhorias
+
+### 11.1 Criação de novos indicadores
+
+Implementar indicadores de tempo médio de atendimento, taxa de reabertura e nível de satisfação dos usuários, permitindo acompanhar a qualidade e a eficiência do suporte.
+
+### 11.2 Alertas para chamados críticos
+
+Criar alertas para chamados de alta prioridade e atendimentos com duração superior ao limite estabelecido pela empresa. Essa proposta considera que 40% dos chamados analisados possuem alta prioridade.
+
+### 11.3 Filtros
+
+Disponibilizar filtros por categoria, prioridade, canal de atendimento e quantidade de reaberturas, facilitando a identificação de chamados que necessitam de maior atenção.
+
+### 11.4 Dashboards
+
+Utilizar dashboards para apresentar indicadores, gráficos e informações estatísticas, permitindo que a gestão acompanhe o desempenho do suporte e identifique padrões nos atendimentos.
+
+### 11.5 Classificação automática de chamados
+
+Propor a classificação automática dos chamados conforme sua categoria e prioridade, utilizando critérios previamente definidos para facilitar o direcionamento das solicitações.
+
+### 11.6 Indicadores de SLA
+
+Estabelecer limites de tempo de atendimento conforme a prioridade dos chamados e acompanhar o percentual de atendimentos realizados dentro dos prazos definidos.
+
+Essa melhoria é relevante, considerando que 46,67% dos chamados analisados apresentaram duração superior a 120 minutos, valor utilizado como referência nesta análise, e não como SLA oficial da empresa.
